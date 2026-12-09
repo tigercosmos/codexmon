@@ -4,6 +4,15 @@ All notable changes to codexmon are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may change
 behavior).
 
+## Unreleased
+
+### Changed
+
+- The default Codex model is GPT-6.2 Astra with high effort, the most capable
+  Codex model. `codexmon models` lists GPT-6.2 Astra and GPT-6.2 Sol, and no
+  longer lists the legacy GPT-6 Sol. Claude Fable 5.2 and Cursor Grok 4.7 stay
+  the Claude and Cursor defaults.
+
 ## v0.14.0
 
 ### Added

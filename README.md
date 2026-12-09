@@ -195,7 +195,7 @@ Claude's effort. Management
 subcommands such as `claude mcp list` or `cursor-agent status` are forwarded
 untouched.
 
-For `codex exec`, codexmon defaults to `gpt-6.1-sol` (GPT-6.1 Sol) with `high`
+For `codex exec`, codexmon defaults to `gpt-6.2-astra` (GPT-6.2 Astra) with `high`
 reasoning effort. An explicit model or profile suppresses both defaults.
 Use `--effort` to select another reasoning level.
 
@@ -220,15 +220,16 @@ command directly, use `codexmon run --agent cursor -- models`.
 These choices follow the [OpenAI model documentation](https://learn.chatgpt.com/docs/models),
 [Claude model documentation](https://support.claude.com/en/articles/11940350-claude-code-model-configuration),
 and [Cursor model documentation](https://prod.cursor.com/docs/models/grok-4-7),
-checked on November 10, 2026.
+checked on December 9, 2026.
 
 | Agent | Model ID | Role |
 |---|---|---|
-| Codex | `gpt-6.1-sol` | Default; high effort |
-| Codex | `gpt-6-astra` | Highest capability |
-| Codex | `gpt-6.1-terra` | Fast, efficient model for writing, visual work, and computer use |
-| Codex | `gpt-6-sol` | Previous-generation workhorse |
-| Codex | `gpt-6-luna` | Fast, efficient model for focused tasks |
+| Codex | `gpt-6.2-astra` | Default; high effort; highest capability |
+| Codex | `gpt-6.2-sol` | Fast, go-to model for coding and everyday work |
+| Codex | `gpt-6.1-terra` | Efficient model for visual understanding and computer use |
+| Codex | `gpt-6-luna` | Fast, affordable model for easier tasks |
+| Codex | `gpt-6.1-sol` | Previous-generation model for coding and everyday work |
+| Codex | `gpt-6-astra` | Previous-generation model for complex coding and professional work |
 | Claude | `claude-fable-5-2` | Default; medium effort |
 | Claude | `claude-opus-5-5` | Long-running agentic coding and knowledge work |
 | Claude | `claude-sonnet-5-5` | Balanced speed and intelligence |
@@ -240,7 +241,7 @@ Native model arguments remain unrestricted, including models outside the list.
 For example:
 
 ```sh
-codexmon run --agent codex -- exec --model gpt-6.1-sol "Review the current changes"
+codexmon run --agent codex -- exec --model gpt-6.2-sol "Review the current changes"
 codexmon run --agent claude -- -p "Review the current changes" --model claude-opus-5-5
 ```
 

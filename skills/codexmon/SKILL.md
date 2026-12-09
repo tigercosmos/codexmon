@@ -20,7 +20,7 @@ Pick the agent with `--agent codex|claude|cursor` (on `run`/`start`/`review`/
 `doctor`/`models`/`version`) or the `CODEXMON_AGENT` env var. The default is
 `codex`.
 
-For `codex exec`, the default model is `gpt-6.1-sol` (GPT-6.1 Sol) with `high`
+For `codex exec`, the default model is `gpt-6.2-astra` (GPT-6.2 Astra) with `high`
 reasoning effort. An explicit model or profile suppresses both defaults.
 Use `--effort low|medium|high|xhigh|max|ultra` to select another reasoning level.
 
@@ -32,8 +32,8 @@ override Claude's effort, including on `review`. Do not combine it with a
 native `--effort`. `CLAUDE_CODE_EFFORT_LEVEL` takes precedence over the flag.
 
 List current choices with `codexmon models --agent codex|claude [--json]`.
-Codex choices: `gpt-6.1-sol` (default), `gpt-6-astra`, `gpt-6.1-terra`,
-`gpt-6-sol`, `gpt-6-luna`.
+Codex choices: `gpt-6.2-astra` (default), `gpt-6.2-sol`, `gpt-6.1-terra`,
+`gpt-6-luna`, `gpt-6.1-sol`, `gpt-6-astra`.
 Claude choices: `claude-fable-5-2` (default), `claude-opus-5-5`,
 `claude-sonnet-5-5`, `claude-haiku-5-5`. Account and CLI availability can
 differ.

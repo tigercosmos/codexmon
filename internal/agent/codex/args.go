@@ -9,7 +9,7 @@ import (
 )
 
 const (
-	defaultModel           = "gpt-6.1-sol"
+	defaultModel           = "gpt-6.2-astra"
 	defaultReasoningEffort = "high"
 )
 
