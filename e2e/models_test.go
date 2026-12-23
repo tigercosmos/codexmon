@@ -18,26 +18,26 @@ func TestModels(t *testing.T) {
 		defaultID string
 		ids       []string
 	}{
-		{"codex", []string{"models", "--json"}, nil, "codex", "gpt-6.2-astra",
-			[]string{"gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-6.1-sol", "gpt-6-astra"}},
+		{"codex", []string{"models", "--json"}, nil, "codex", "gpt-6.3-astra",
+			[]string{"gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-6.2-astra", "gpt-6.1-sol", "gpt-6-astra"}},
 		{"claude", []string{"models", "--agent=claude", "--json"}, nil, "claude", "claude-fable-5-2",
-			[]string{"claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"}},
+			[]string{"claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"}},
 		{"environment", []string{"models", "--json"}, []string{"CODEXMON_AGENT=claude"}, "claude", "claude-fable-5-2",
-			[]string{"claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"}},
-		{"explicit wins", []string{"models", "--agent", "codex", "--json"}, []string{"CODEXMON_AGENT=claude"}, "codex", "gpt-6.2-astra",
-			[]string{"gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-6.1-sol", "gpt-6-astra"}},
+			[]string{"claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"}},
+		{"explicit wins", []string{"models", "--agent", "codex", "--json"}, []string{"CODEXMON_AGENT=claude"}, "codex", "gpt-6.3-astra",
+			[]string{"gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-6.2-astra", "gpt-6.1-sol", "gpt-6-astra"}},
 		{"padded environment", []string{"models", "--json"}, []string{"CODEXMON_AGENT= claude "}, "claude", "claude-fable-5-2",
-			[]string{"claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"}},
-		{"blank environment", []string{"models", "--json"}, []string{"CODEXMON_AGENT= \t "}, "codex", "gpt-6.2-astra",
-			[]string{"gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-6.1-sol", "gpt-6-astra"}},
+			[]string{"claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"}},
+		{"blank environment", []string{"models", "--json"}, []string{"CODEXMON_AGENT= \t "}, "codex", "gpt-6.3-astra",
+			[]string{"gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-6.2-astra", "gpt-6.1-sol", "gpt-6-astra"}},
 		{"padded flag", []string{"models", "--agent", " claude ", "--json"}, []string{"CODEXMON_AGENT=codex"}, "claude", "claude-fable-5-2",
-			[]string{"claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"}},
+			[]string{"claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"}},
 		{"blank flag uses environment", []string{"models", "--agent", " \t ", "--json"}, []string{"CODEXMON_AGENT=claude"}, "claude", "claude-fable-5-2",
-			[]string{"claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"}},
-		{"codex empty terminator", []string{"models", "--json", "--"}, nil, "codex", "gpt-6.2-astra",
-			[]string{"gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-6.1-sol", "gpt-6-astra"}},
+			[]string{"claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"}},
+		{"codex empty terminator", []string{"models", "--json", "--"}, nil, "codex", "gpt-6.3-astra",
+			[]string{"gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna", "gpt-6.2-astra", "gpt-6.1-sol", "gpt-6-astra"}},
 		{"claude empty terminator", []string{"models", "--agent", "claude", "--json", "--"}, nil, "claude", "claude-fable-5-2",
-			[]string{"claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"}},
+			[]string{"claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			env := append([]string{"CODEXMON_AGENT=", "CODEXMON_CODEX=/nonexistent/codex", "CODEXMON_CLAUDE=/nonexistent/claude"}, tc.env...)
@@ -85,7 +85,7 @@ func TestModelsTextAndErrors(t *testing.T) {
 	home := t.TempDir()
 	env := []string{"CODEXMON_AGENT="}
 	r := runCodexmon(t, home, env, "models", "--agent", "claude")
-	if r.code != 0 || !strings.Contains(r.stdout, "claude-opus-5-5") || !strings.Contains(r.stderr, "availability depends") {
+	if r.code != 0 || !strings.Contains(r.stdout, "claude-opus-5-6") || !strings.Contains(r.stderr, "availability depends") {
 		t.Fatalf("text catalog: %+v", r)
 	}
 	defaults := 0

@@ -4,6 +4,16 @@ All notable changes to codexmon are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may change
 behavior).
 
+## Unreleased
+
+### Changed
+
+- The default Codex model is GPT-6.3 Astra with high effort, the most capable
+  Codex model. `codexmon models` keeps GPT-6.2 Astra as a previous-generation
+  choice. The Claude list replaces the legacy Claude Opus 5.5 and Claude
+  Sonnet 5.5 with Claude Opus 5.6 and Claude Sonnet 5.6. Claude Fable 5.2 and
+  Cursor Grok 4.7 stay the Claude and Cursor defaults.
+
 ## v0.15.0
 
 ### Changed

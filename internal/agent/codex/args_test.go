@@ -65,7 +65,7 @@ func TestAnalyzeExecInjectsJSON(t *testing.T) {
 func TestAnalyzeExecDefaultsModelAndReasoningEffort(t *testing.T) {
 	a := Analyze([]string{"exec", "hi"}, "", false)
 	wantPrefix := []string{
-		"--model", "gpt-6.2-astra",
+		"--model", "gpt-6.3-astra",
 		"--config", "model_reasoning_effort=high",
 		"exec",
 	}
